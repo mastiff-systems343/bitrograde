@@ -4,7 +4,7 @@ title: Shop
 permalink: /shop/
 ---
 
-<section>
+<section class="shop-page">
   <div class="page-container">
     <div class="shop-container">
 
@@ -31,34 +31,34 @@ permalink: /shop/
           <li>Lorem</li>
         </ul>
 
-        <h3>PRICING</h3>
-        <input type="range" min="0" max="100" />
+        <h3><label for="price-range">PRICING</label></h3>
+        <input type="range" id="price-range" min="0" max="100" />
       </aside>
 
-<!-- Shop Grid -->
-<section class="shop-grid">
-  {% for product in site.products %}
-    <div class="card">
-      <a href="{{ product.url | relative_url }}" class="card-link">
-        <div class="image-wrapper">
-          <img src="{{ product.image | relative_url }}" alt="{{ product.title }}">
-          {% if product.sold_out %}
-            <div class="sold-out">SOLD OUT</div>
-          {% endif %}
-        </div>
+      <!-- Shop Grid -->
+      <div class="shop-grid">
+        {% for product in site.products %}
+          <div class="card">
+            <a href="{{ product.url | relative_url }}" class="card-link">
+              <div class="image-wrapper">
+                <img src="{{ product.image | relative_url }}" alt="{{ product.title }}">
+                {% if product.sold_out %}
+                  <div class="sold-out">SOLD OUT</div>
+                {% endif %}
+              </div>
 
-        <div class="card-details">
-          <h4>{{ product.title }}</h4>
-          <div class="price-tag">${{ product.price }}</div>
-        </div>
-      </a>
+              <div class="card-details">
+                <h4>{{ product.title }}</h4>
+                <div class="price-tag">${{ product.price }}</div>
+              </div>
+            </a>
 
-      {% unless product.sold_out %}
-        <a href="{{ product.stripe_url }}" target="_blank" class="buy-btn">Buy Now</a>
-      {% endunless %}
-    </div>
-  {% endfor %}
-</section>
+            {% unless product.sold_out %}
+              <a href="{{ product.stripe_url }}" target="_blank" rel="noopener" class="buy-btn">Buy Now</a>
+            {% endunless %}
+          </div>
+        {% endfor %}
+      </div>
 
     </div>
   </div>

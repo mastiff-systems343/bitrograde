@@ -7,18 +7,23 @@ permalink: /games/
 <section>
   <div class="page-container">
     <div class="grid">
-      <a href="https://vioura.itch.io/drunk-pedestriansupdate" class="card-link" target="_blank">
+      {% assign games = site.games | sort: "order" %}
+      {% for game in games %}
+      <a href="{{ game.link }}" class="card-link" target="_blank" rel="noopener">
         <div class="card">
-          <img src="{{ site.baseurl }}/images/games/game-1.jpg" alt="Game Cover" />
-          <h2>DRUNK PEDESTRIANS VS. THE WHORE'S HEADS</h2>
-          <p>This is a sample game description.</p>
+          <img src="{{ game.image | relative_url }}" alt="{{ game.title }} cover" />
+          <h2>{{ game.title }}</h2>
+          <p>{{ game.description }}</p>
+          {% if game.platforms %}
           <div class="platforms">
-            <span>Steam</span>
-            <span>Android</span>
-            <span>IOS</span>
+            {% for platform in game.platforms %}
+            <span>{{ platform }}</span>
+            {% endfor %}
           </div>
+          {% endif %}
         </div>
       </a>
+      {% endfor %}
     </div>
   </div>
 </section>

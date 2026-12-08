@@ -27,7 +27,7 @@ permalink: /:title/
 collections:
   games:
     _hide_content: false
-    output: true
+    output: false
   products:
     output: true
 

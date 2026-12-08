@@ -5,6 +5,36 @@
   box-sizing: border-box;
 }
 
+/* Universal 1200px centered sections */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+section {
+  width: 100%;
+  max-width: 1200px !important;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+/* A section inside another section shouldn't add extra padding */
+section section {
+  max-width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Containers inside sections fill the section width */
+section .page-container {
+  max-width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+}
+
 .background-image {
   position: fixed;
   top: 0;
@@ -607,6 +637,33 @@ nav.site-nav {
   background-color: #4438ff;
 }
 
+.shop-grid {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 20px;          /* keeps cards off the screen edge on smaller widths */
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 1024px) {
+  .shop-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 768px) {
+  .shop-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .shop-grid { grid-template-columns: 1fr; }
+}
+
+.shop-grid .image-wrapper img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 /* Tablets */
 @media (max-width: 900px) {
   .shop-grid {
@@ -869,4 +926,66 @@ nav.site-nav {
 
 .footer-nav h4, li {
   font-family: "Share Tech Mono", monospace;
+}
+
+/* ==========================================================
+   Contact & support page (/contact/)
+   ========================================================== */
+/* The script at the bottom centers this section on the screen at 1200px,
+   matching the site-wide section rule. */
+body:has(.bg-support) { overflow-x: hidden; }   /* contact page only */
+.bg-support {
+  position: relative;
+  width: 100%; max-width: none;
+  padding: 2rem 1.25rem 3rem;
+  box-sizing: border-box; color: #e8e8e8;
+}
+.bg-support__head h1 { font-size: 2.25rem; font-weight: 700; margin: 0 0 .4rem; color: #f2f2f2; }
+.bg-support__head p { margin: 0 0 1.75rem; color: #b5b5b5; }
+
+.bg-support__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+.bg-support__aside { display: flex; flex-direction: column; gap: .75rem; }
+
+.bg-card { border: 1px solid #3a3a3a; border-radius: 10px; padding: 1rem; font-size: .9rem; color: #b5b5b5; }
+.bg-card--filled { background: #2a2a2a; border-color: transparent; }
+.bg-card p { margin: 0 0 .6rem; line-height: 1.5; }
+.bg-card strong { color: #f2f2f2; font-weight: 600; }
+.bg-card__label { display: flex; align-items: center; gap: .4rem; color: #b5b5b5; margin-bottom: .35rem; }
+.bg-card__email { color: #5aa2ff; font-weight: 600; font-size: 1.05rem; text-decoration: none; }
+.bg-card__email:hover { text-decoration: underline; }
+.bg-card__title { font-size: 1rem; color: #f2f2f2; margin: 0 0 .75rem; }
+.bg-card__link { display: inline-flex; align-items: center; gap: .35rem; color: #5aa2ff; text-decoration: none; }
+.bg-card__link:hover { text-decoration: underline; }
+
+.bg-form { display: flex; flex-direction: column; gap: .9rem; }
+.bg-form__row { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.bg-form label { display: flex; flex-direction: column; gap: .35rem; font-size: .9rem; color: #cfcfcf; }
+.bg-form input, .bg-form select, .bg-form textarea {
+  background: #1c1c1c; border: 1px solid #3a3a3a; border-radius: 6px;
+  color: #f2f2f2; font: inherit; padding: .6rem .7rem; width: 100%; box-sizing: border-box;
+}
+.bg-form textarea { resize: vertical; min-height: 80px; }
+.bg-form input::placeholder { color: #777; }
+.bg-form input:focus, .bg-form select:focus, .bg-form textarea:focus {
+  outline: none; border-color: #5aa2ff; box-shadow: 0 0 0 2px rgba(90,162,255,.25);
+}
+
+.bg-btn {
+  align-self: flex-start; background: transparent; color: #f2f2f2;
+  border: 1px solid #555; border-radius: 6px; padding: .6rem 1rem; font: inherit; cursor: pointer;
+}
+.bg-btn:hover { background: #2a2a2a; border-color: #777; }
+.bg-btn:disabled { opacity: .6; cursor: wait; }
+
+.bg-form__status { margin: 0; font-size: .9rem; min-height: 1em; }
+.bg-form__status.is-ok { color: #6fd18a; }
+.bg-form__status.is-err { color: #ff7a7a; }
+.bg-form__note { margin: 0; font-size: .78rem; color: #8a8a8a; }
+.bg-form__note a { color: inherit; }
+
+.bg-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+@media (max-width: 700px) {
+  .bg-support__grid { grid-template-columns: 1fr; }
+  .bg-support__head h1 { font-size: 1.8rem; }
 }
