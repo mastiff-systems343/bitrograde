@@ -18,22 +18,22 @@
 <meta name="theme-color" content="#ffffff">
 
 <!-- Jekyll SEO -->
-<!-- Begin Jekyll SEO tag v2.8.0 -->
+<!-- Begin Jekyll SEO tag v2.9.1 -->
 <title>Contact | Bitrograde</title>
 <meta name="generator" content="Jekyll v3.10.0" />
 <meta property="og:title" content="Contact" />
 <meta name="author" content="Bitrograde" />
 <meta property="og:locale" content="en_US" />
-<meta name="description" content="Get in touch" />
-<meta property="og:description" content="Get in touch" />
+<meta name="description" content="Contact and support for Bitrograde games" />
+<meta name="twitter:description" property="og:description" content="Contact and support for Bitrograde games" />
 <link rel="canonical" href="https://bitrograde.com/contact/" />
 <meta property="og:url" content="https://bitrograde.com/contact/" />
 <meta property="og:site_name" content="Bitrograde" />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary" />
-<meta property="twitter:title" content="Contact" />
+<meta name="twitter:title" content="Contact" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Bitrograde"},"description":"Get in touch","headline":"Contact","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://bitrograde.com/images/B-logo.png"},"name":"Bitrograde"},"url":"https://bitrograde.com/contact/"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Bitrograde"},"description":"Contact and support for Bitrograde games","headline":"Contact","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://bitrograde.com/images/B-logo.png"},"name":"Bitrograde"},"url":"https://bitrograde.com/contact/"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -180,86 +180,137 @@
 			<div class="content pa3 ph6-l">
 	<section class="page measure-wide f5 f4-ns lh-copy avenir">
 		<div class="container ">
-			<form id="form" class="form black-80" action="https://formcarry.com/" method="POST">
-  <div class="form__subcontainer">
-    <div>
-      <label class="db fw4 lh-copy f6" for="form-first-name">First Name</label>
-      <input type="text" name="first-name" id="form-first-name" required>
-    </div>
-    <div>
-      <label class="db fw4 lh-copy f6" for="form-last-name">Last Name</label>
-      <input type="text" name="last-name" id="form-last-name" required>
-    </div>
+			<section class="bg-support">
+  <header class="bg-support__head">
+    <h1>Contact and support</h1>
+    <p>Need help with one of our games, or want to get in touch? We usually reply within 2 to 3 days.</p>
+  </header>
+
+  <div class="bg-support__grid">
+
+    <!-- LEFT: info cards -->
+    <aside class="bg-support__aside">
+      <div class="bg-card bg-card--filled">
+        <div class="bg-card__label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          Email support
+        </div>
+        <a class="bg-card__email" href="mailto:support@bitrograde.com">support@bitrograde.com</a>
+      </div>
+
+      <div class="bg-card">
+        <h2 class="bg-card__title">Sancta Forma help</h2>
+        <p><strong>Where is my progress saved?</strong> On your device only. Deleting the app deletes your progress.</p>
+        <p><strong>Found a bug?</strong> Tell us your device, iOS version and the level number.</p>
+        <a class="bg-card__link" href="/privacy/">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          Privacy policy
+        </a>
+      </div>
+    </aside>
+
+    <!-- RIGHT: form posts to formsubmit.cloud, which emails support@bitrograde.com -->
+    <form id="bg-contact-form" class="bg-form"
+          action="https://formsubmit.cloud/f/f2f3d08e-c900-4690-8d7f-65bcd2d7f7fe/" method="POST"
+          data-email="support@bitrograde.com">
+
+      <div class="bg-form__row">
+        <label>First name
+          <input type="text" name="first_name" autocomplete="given-name" required>
+        </label>
+        <label>Last name
+          <input type="text" name="last_name" autocomplete="family-name">
+        </label>
+      </div>
+
+      <label>Email
+        <input type="email" name="email" placeholder="name@example.com" autocomplete="email" required>
+      </label>
+
+      <label>Topic
+        <select name="topic" required>
+          <option value="Sancta Forma support" selected>Sancta Forma support</option>
+          <option value="Drunk Pedestrians vs. The Horse Head support">Drunk Pedestrians vs. The Horse Head support</option>
+          <option value="Bug report">Bug report</option>
+          <option value="Business / press">Business / press</option>
+          <option value="Other">Other</option>
+        </select>
+      </label>
+
+      <label>Message
+        <textarea name="message" rows="4" required></textarea>
+      </label>
+
+      <!-- spam trap: hidden from people, bots fill it in -->
+      <input type="text" name="_gotcha" class="bg-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <!-- full name for formsubmit.cloud's "name" field, filled in on submit -->
+      <input type="hidden" name="name">
+
+      <button type="submit" class="bg-btn">Send message</button>
+      <p class="bg-form__status" role="status" aria-live="polite"></p>
+
+      <p class="bg-form__note">
+        We only use your details to reply to you. See our
+        <a href="/privacy/">privacy policy</a>.
+      </p>
+    </form>
   </div>
+</section>
 
-  <div>
-    <label class="db fw4 lh-copy f6" for="form-email">E-Mail</label>
-    <input type="email" name="email" id="form-email" required>
-  </div>
-
-  <div>
-    <label class="db fw4 lh-copy f6" for="form-message">Message</label>
-    <textarea name="message" id="form-message" class="db border-box hover-black w-100 measure ba b--black-20 pa2 br2 mb2"  rows="3"></textarea>
-  </div>
-
-  <div class="form__submit">
-    <div class="form__btn">
-      <input class="b ph3 pv2 input-reset ba b--black bg-transparent grow pointer f6" type="submit" value="Send">
-    </div>
-  </div>
-
-  <p class="form__message"></p>
-</form>
-
-
-<div id="map" style="height: 400px;"></div>
-
-<!-- Leaflet CSS -->
-<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
-
-<!-- Leaflet JS -->
-<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 
 <script>
-  document.addEventListener("DOMContentLoaded", function () {
-    var map = L.map('map').setView([50.825909, 4.3701717], 6); // zoom = 6
-
-    // Add tile layer (OpenStreetMap)
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap contributors',
-      maxZoom: 18
-    }).addTo(map);
-
-    // Add marker
-    var marker = L.marker([50.825909, 4.3701717]).addTo(map);
-    marker.bindPopup('Supply, made in Brussels, Belgium').openPopup();
-
-    // Optional: Add GeoJSON
-    var geojsonFeature = {
-      "type": "Feature",
-      "properties": {
-        "popupContent": "Supply",
-        "href": "https://templates.supply"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [4.3701717, 50.825909] // Note: GeoJSON uses [lng, lat]
+  // Center the section on the screen at the site's section width (1200px),
+  // even though the theme puts this page inside a narrower, off-center column.
+  (function () {
+    var s = document.querySelector('.bg-support');
+    if (!s) return;
+    var MAX = 1200;   // matches the global "section { max-width: 1200px }" rule
+    function fit() {
+      var vw = document.documentElement.clientWidth;
+      var w = Math.min(vw, MAX);
+      var target = (vw - w) / 2;               // left edge that centers it on screen
+      s.style.width = w + 'px';
+      s.style.marginRight = '0';
+      s.style.paddingLeft = '20px';
+      s.style.paddingRight = '20px';
+      // Nudge until it actually sits centered, whatever the theme's wrapper does
+      // (off-center column, flex centering, auto margins...).
+      if (!s.style.marginLeft) s.style.marginLeft = '0px';
+      for (var i = 0; i < 12; i++) {
+        var diff = target - s.getBoundingClientRect().left;
+        if (Math.abs(diff) < 0.5) break;
+        s.style.marginLeft = (parseFloat(s.style.marginLeft) + diff) + 'px';
       }
-    };
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    window.addEventListener('load', fit);
+    document.addEventListener('DOMContentLoaded', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  })();
 
-    var geojsonLayer = L.geoJSON(geojsonFeature, {
-      onEachFeature: function (feature, layer) {
-        if (feature.properties && feature.properties.popupContent) {
-          var link = feature.properties.href
-            ? `<a href="${feature.properties.href}" target="_blank">${feature.properties.popupContent}</a>`
-            : feature.properties.popupContent;
-          layer.bindPopup(link);
-        }
-      }
-    }).addTo(map);
-  });
+  (function () {
+    var form = document.getElementById('bg-contact-form');
+    if (!form) return;
+    var btn = form.querySelector('.bg-btn');
+
+    // formsubmit.cloud shows a captcha page after submitting, so the form
+    // submits normally (no fetch). We just fill the combined name field first.
+    form.addEventListener('submit', function () {
+      var first = form.elements['first_name'].value.trim();
+      var last = form.elements['last_name'].value.trim();
+      form.elements['name'].value = (first + ' ' + last).trim();
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+    });
+
+    // re-enable the button if the visitor comes back with the Back button
+    window.addEventListener('pageshow', function () {
+      btn.disabled = false;
+      btn.textContent = 'Send message';
+    });
+  })();
 </script>
-
 		</div>
 	</section>
 </div>
